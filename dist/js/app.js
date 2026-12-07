@@ -430,16 +430,20 @@
   }
   function gapWord(word, cap) { return cap ? capFirst(word) : word; }
   function gapsOf(item) {
-    if (!item._lines) item._lines = item.ex.lines.map(function (l) { return parseLine(l, item.ex); });
+    if (!item._lines) {
+      item._en = item.ex.lines.map(function (l) { return (l.split(" || ")[1] || "").trim(); });
+      item._lines = item.ex.lines.map(function (l) { return parseLine(l.split(" || ")[0], item.ex); });
+    }
     var gaps = [];
     item._lines.forEach(function (parts) { parts.forEach(function (p) { if (typeof p !== "string") gaps.push(p); }); });
     return gaps;
   }
   function gapsHTML(item, picks) {
     var n = 0;
-    return item._lines.map(function (parts) {
+    return item._lines.map(function (parts, li) {
       if (parts.length === 1 && !parts[0].trim()) return '<div class="dlg-space"></div>';
-      return '<p class="dlg-line" lang="da">' + parts.map(function (p) {
+      var en = picks && item._en[li] ? '<span class="dlg-en" lang="en">' + esc(item._en[li]) + "</span>" : "";
+      return '<p class="dlg-line"><span lang="da">' + parts.map(function (p) {
         if (typeof p === "string") return esc(p);
         var i = n++;
         if (picks) {
@@ -449,7 +453,7 @@
         }
         return '<select class="dlg-select" data-gap="' + i + '" aria-label="' + esc(fmt(UI.gapLabel, { n: i + 1 })) + '"><option value=""></option>' +
           p.opts.map(function (o) { return '<option value="' + esc(o) + '">' + esc(gapWord(o, p.cap)) + "</option>"; }).join("") + "</select>";
-      }).join("") + "</p>";
+      }).join("") + "</span>" + en + "</p>";
     }).join("");
   }
   function renderGaps(item) {
