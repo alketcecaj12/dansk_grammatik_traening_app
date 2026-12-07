@@ -7,6 +7,7 @@
      {hans/sin:sin}       choices "hans" and "sin", answer "sin"
      {som/der/hvis:som|der}  more than one right answer
    A gap at the start of a sentence is shown with a capital letter.
+   After " || " comes the English translation, shown once the answers are checked.
    An empty line ("") puts a little space between two short dialogues. */
 (function (root) {
   "use strict";
@@ -23,17 +24,17 @@
         instruction: "Choose <em>du</em>, <em>I</em> or <em>man</em> in the drop-down list.",
         options: ["du", "I", "man"],
         lines: [
-          "– Hej Mads! Har {du} tid til en kop kaffe?",
-          "– Ja, gerne. Hvor skal vi mødes?",
+          "– Hej Mads! Har {du} tid til en kop kaffe? || Hi Mads! Do you have time for a cup of coffee?",
+          "– Ja, gerne. Hvor skal vi mødes? || Yes, I'd love to. Where shall we meet?",
           "",
-          "– Sara og Jonas, hvor bor {I} henne?",
-          "– Vi bor i Odense. Kommer {I} ikke og besøger os?",
+          "– Sara og Jonas, hvor bor {I} henne? || Sara and Jonas, where do you live?",
+          "– Vi bor i Odense. Kommer {I} ikke og besøger os? || We live in Odense. Why don't you come and visit us?",
           "",
-          "– Undskyld, må {man} parkere her?",
-          "– Nej, her må {man} kun parkere med en p-skive.",
+          "– Undskyld, må {man} parkere her? || Excuse me, is it allowed to park here?",
+          "– Nej, her må {man} kun parkere med en p-skive. || No, here you can only park with a parking disc.",
           "",
-          "– I Danmark kører {man} i højre side af vejen.",
-          "– Det ved jeg godt. Men {du} kører altså for hurtigt, Peter!"
+          "– I Danmark kører {man} i højre side af vejen. || In Denmark you drive on the right side of the road.",
+          "– Det ved jeg godt. Men {du} kører altså for hurtigt, Peter! || I know that. But you really drive too fast, Peter!"
         ]
       },
       {
@@ -45,15 +46,15 @@
         ],
         instruction: "Choose the subject form or the object form in the drop-down list.",
         lines: [
-          "– Kender {du/dig:du} Peter?",
-          "– Ja, jeg kender {han/ham:ham} godt. {han/ham:han} bor ved siden af {jeg/mig:mig}.",
+          "– Kender {du/dig:du} Peter? || Do you know Peter?",
+          "– Ja, jeg kender {han/ham:ham} godt. {han/ham:han} bor ved siden af {jeg/mig:mig}. || Yes, I know him well. He lives next door to me.",
           "",
-          "– Ringer din søster tit til {du/dig:dig}?",
-          "– Nej, men jeg ringer til {hun/hende:hende} hver søndag.",
+          "– Ringer din søster tit til {du/dig:dig}? || Does your sister often call you?",
+          "– Nej, men jeg ringer til {hun/hende:hende} hver søndag. || No, but I call her every Sunday.",
           "",
-          "– Hvor er børnene? Jeg kan ikke se {de/dem:dem}.",
-          "– {de/dem:de} leger i haven. Skal {vi/os:vi} vente på {de/dem:dem}?",
-          "– Ja, og så kan {de/dem:de} spise sammen med {vi/os:os}."
+          "– Hvor er børnene? Jeg kan ikke se {de/dem:dem}. || Where are the children? I can't see them.",
+          "– {de/dem:de} leger i haven. Skal {vi/os:vi} vente på {de/dem:dem}? || They are playing in the garden. Shall we wait for them?",
+          "– Ja, og så kan {de/dem:de} spise sammen med {vi/os:os}. || Yes, and then they can eat with us."
         ]
       },
       {
@@ -64,17 +65,17 @@
         ],
         instruction: "Choose the right form in the drop-down list.",
         lines: [
-          "– Er det {din/dit/dine:din} jakke?",
-          "– Ja, og det er også {min/mit/mine:mit} tørklæde.",
+          "– Er det {din/dit/dine:din} jakke? || Is that your jacket?",
+          "– Ja, og det er også {min/mit/mine:mit} tørklæde. || Yes, and that's my scarf too.",
           "",
-          "– Hvor er {min/mit/mine:mine} nøgler?",
-          "– De ligger ved siden af {din/dit/dine:dit} glas på bordet.",
+          "– Hvor er {min/mit/mine:mine} nøgler? || Where are my keys?",
+          "– De ligger ved siden af {din/dit/dine:dit} glas på bordet. || They're next to your glass on the table.",
           "",
-          "– Hvordan har {din/dit/dine:dine} forældre det?",
-          "– Godt, tak. {min/mit/mine:min} mor har lige fået et nyt job.",
+          "– Hvordan har {din/dit/dine:dine} forældre det? || How are your parents?",
+          "– Godt, tak. {min/mit/mine:min} mor har lige fået et nyt job. || Fine, thanks. My mother has just got a new job.",
           "",
-          "– Hvad hedder {din/dit/dine:dit} barn?",
-          "– Hun hedder Ida. Hun går i skole sammen med {din/dit/dine:din} søn."
+          "– Hvad hedder {din/dit/dine:dit} barn? || What's your child's name?",
+          "– Hun hedder Ida. Hun går i skole sammen med {din/dit/dine:din} søn. || Her name is Ida. She goes to school with your son."
         ]
       },
       {
@@ -86,18 +87,18 @@
         instruction: "Choose <em>den</em>, <em>det</em>, <em>de</em> or <em>dem</em> in the drop-down list.",
         options: ["den", "det", "de", "dem"],
         lines: [
-          "– Hvor er min telefon?",
-          "– {den} ligger på sofaen.",
+          "– Hvor er min telefon? || Where is my phone?",
+          "– {den} ligger på sofaen. || It's on the sofa.",
           "",
-          "– Hvad synes du om vores nye køkken?",
-          "– {det} er rigtig flot!",
+          "– Hvad synes du om vores nye køkken? || What do you think of our new kitchen?",
+          "– {det} er rigtig flot! || It's really nice!",
           "",
-          "– Har du set filmen om Karen Blixen?",
-          "– Ja, {den} var god, men lidt lang.",
+          "– Har du set filmen om Karen Blixen? || Have you seen the film about Karen Blixen?",
+          "– Ja, {den} var god, men lidt lang. || Yes, it was good, but a bit long.",
           "",
-          "– Jeg har købt et æble til dig. Vil du have {det}?",
-          "– Ja tak. Har du også købt bananer?",
-          "– Ja, {de} ligger i tasken. Du kan tage {dem} selv."
+          "– Jeg har købt et æble til dig. Vil du have {det}? || I've bought an apple for you. Would you like it?",
+          "– Ja tak. Har du også købt bananer? || Yes, please. Did you buy bananas too?",
+          "– Ja, {de} ligger i tasken. Du kan tage {dem} selv. || Yes, they're in the bag. You can take them yourself."
         ]
       }
     ],
@@ -113,18 +114,18 @@
         ],
         instruction: "Choose <em>hans</em>, <em>hendes</em>, <em>deres</em> or <em>sin/sit/sine</em> in the drop-down list.",
         lines: [
-          "– Peter vasker {sin/hans:sin} bil hver lørdag.",
-          "– Ja, men hans kone synes, at {hans/sin:hans} bil er for gammel.",
+          "– Peter vasker {sin/hans:sin} bil hver lørdag. || Peter washes his (own) car every Saturday.",
+          "– Ja, men hans kone synes, at {hans/sin:hans} bil er for gammel. || Yes, but his wife thinks his car is too old.",
           "",
-          "– Maria ringer til {sin/hendes:sin} mor hver dag.",
-          "– Bor {hendes/sin:hendes} mor langt væk?",
-          "– Ja, i Aalborg. Men Maria besøger hende med {sine/hendes:sine} børn hver sommer.",
+          "– Maria ringer til {sin/hendes:sin} mor hver dag. || Maria calls her (own) mother every day.",
+          "– Bor {hendes/sin:hendes} mor langt væk? || Does her mother live far away?",
+          "– Ja, i Aalborg. Men Maria besøger hende med {sine/hendes:sine} børn hver sommer. || Yes, in Aalborg. But Maria visits her with her (own) children every summer.",
           "",
-          "– Ole og Mette har solgt {deres/sin:deres} hus.",
-          "– Nå! Og Jonas har glemt {sine/hans:sine} handsker i bussen igen.",
+          "– Ole og Mette har solgt {deres/sin:deres} hus. || Ole and Mette have sold their house.",
+          "– Nå! Og Jonas har glemt {sine/hans:sine} handsker i bussen igen. || Oh! And Jonas has left his (own) gloves on the bus again.",
           "",
-          "– Anna leder efter {sit/hendes:sit} pas.",
-          "– Kan du ikke se {hendes/sit:hendes} pas? Det ligger jo på bordet!"
+          "– Anna leder efter {sit/hendes:sit} pas. || Anna is looking for her (own) passport.",
+          "– Kan du ikke se {hendes/sit:hendes} pas? Det ligger jo på bordet! || Can't you see her passport? It's right there on the table!"
         ]
       },
       {
@@ -138,17 +139,17 @@
         ],
         instruction: "Choose <em>ens</em> or <em>sin/sit/sine</em> in the drop-down list.",
         lines: [
-          "– Man skal passe godt på {sin/ens:sin} cykel inde i byen.",
-          "– Ja, for hvis {ens/sin:ens} cykel bliver stjålet, er det dyrt.",
+          "– Man skal passe godt på {sin/ens:sin} cykel inde i byen. || You should take good care of your bike in the city.",
+          "– Ja, for hvis {ens/sin:ens} cykel bliver stjålet, er det dyrt. || Yes, because if your bike gets stolen, it's expensive.",
           "",
-          "– Man bør ringe til {sine/ens:sine} bedsteforældre en gang om ugen.",
-          "– Det bliver {ens/sine:ens} bedsteforældre glade for.",
+          "– Man bør ringe til {sine/ens:sine} bedsteforældre en gang om ugen. || You should call your grandparents once a week.",
+          "– Det bliver {ens/sine:ens} bedsteforældre glade for. || That makes your grandparents happy.",
           "",
-          "– Det er vigtigt at holde {sit/ens:sit} løfte.",
-          "– Enig. Men hvad gør man, når {ens/sit:ens} barn ikke holder sit?",
+          "– Det er vigtigt at holde {sit/ens:sit} løfte. || It's important to keep your promise.",
+          "– Enig. Men hvad gør man, når {ens/sit:ens} barn ikke holder sit? || Agreed. But what do you do when your child doesn't keep theirs?",
           "",
-          "– Man kan ikke altid få {sin/ens:sin} vilje.",
-          "– Nej, og slet ikke når {ens/sin:ens} chef bestemmer det hele!"
+          "– Man kan ikke altid få {sin/ens:sin} vilje. || You can't always get your own way.",
+          "– Nej, og slet ikke når {ens/sin:ens} chef bestemmer det hele! || No, and certainly not when your boss decides everything!"
         ]
       },
       {
@@ -161,17 +162,17 @@
         ],
         instruction: "Choose the right pronoun in the drop-down list.",
         lines: [
-          "– Jeg glæder {mig/sig:mig} til weekenden. Glæder du {dig/sig:dig} også?",
-          "– Ja! Men vi skal skynde {os/sig:os}, ellers kommer vi for sent.",
+          "– Jeg glæder {mig/sig:mig} til weekenden. Glæder du {dig/sig:dig} også? || I'm looking forward to the weekend. Are you looking forward to it too?",
+          "– Ja! Men vi skal skynde {os/sig:os}, ellers kommer vi for sent. || Yes! But we have to hurry, or we'll be late.",
           "",
-          "– Hvad er der sket med Peter?",
-          "– Han har slået {sig/ham:sig} på knæet. Lægen undersøgte {ham/sig:ham} i går.",
+          "– Hvad er der sket med Peter? || What has happened to Peter?",
+          "– Han har slået {sig/ham:sig} på knæet. Lægen undersøgte {ham/sig:ham} i går. || He has hurt his knee. The doctor examined him yesterday.",
           "",
-          "– Børnene keder {sig/dem:sig}. Kan du ikke lege med {dem/sig:dem}?",
-          "– Jo, men har I husket at vaske {jer/sig:jer}, børn?",
+          "– Børnene keder {sig/dem:sig}. Kan du ikke lege med {dem/sig:dem}? || The children are bored. Can't you play with them?",
+          "– Jo, men har I husket at vaske {jer/sig:jer}, børn? || Yes, but have you remembered to wash, children?",
           "",
-          "– Hvor er Lone?",
-          "– Hun satte {sig/hende:sig} ved vinduet. Jeg kan godt se {hende/sig:hende} herfra."
+          "– Hvor er Lone? || Where is Lone?",
+          "– Hun satte {sig/hende:sig} ved vinduet. Jeg kan godt se {hende/sig:hende} herfra. || She sat down by the window. I can see her from here."
         ]
       }
     ],
@@ -188,17 +189,17 @@
         instruction: "Choose <em>det</em> or <em>der</em> in the drop-down list.",
         options: ["det", "der"],
         lines: [
-          "– {det} regner i dag. Skal vi blive hjemme?",
-          "– Nej, {der} er en ny udstilling på museet.",
+          "– {det} regner i dag. Skal vi blive hjemme? || It's raining today. Shall we stay at home?",
+          "– Nej, {der} er en ny udstilling på museet. || No, there's a new exhibition at the museum.",
           "",
-          "– Hvad er {det} for en lyd?",
-          "– {det} er bare naboens hund. {der} bor en familie fra Polen ved siden af os.",
+          "– Hvad er {det} for en lyd? || What's that noise?",
+          "– {det} er bare naboens hund. {der} bor en familie fra Polen ved siden af os. || It's just the neighbour's dog. A family from Poland lives next door to us.",
           "",
-          "– Er {der} nogen, der vil have kaffe?",
-          "– Ja tak. {det} var rart at se dig igen!",
+          "– Er {der} nogen, der vil have kaffe? || Is there anyone who would like coffee?",
+          "– Ja tak. {det} var rart at se dig igen! || Yes, please. It was nice to see you again!",
           "",
-          "– Bliver {der} plads til os alle sammen i bilen?",
-          "– Ja, men {det} bliver lidt trangt."
+          "– Bliver {der} plads til os alle sammen i bilen? || Will there be room for all of us in the car?",
+          "– Ja, men {det} bliver lidt trangt. || Yes, but it will be a bit cramped."
         ]
       },
       {
@@ -212,17 +213,17 @@
         instruction: "Choose <em>som</em>, <em>der</em> or <em>hvis</em> in the drop-down list.",
         options: ["som", "der", "hvis"],
         lines: [
-          "– Hvem er kvinden, {hvis} hund løber rundt i haven?",
-          "– Det er Lise, {som|der} bor på første sal.",
+          "– Hvem er kvinden, {hvis} hund løber rundt i haven? || Who is the woman whose dog is running around in the garden?",
+          "– Det er Lise, {som|der} bor på første sal. || It's Lise, who lives on the first floor.",
           "",
-          "– Hvordan er bogen, {som} du har lånt på biblioteket?",
-          "– Den er god. Det er den bog, {som} alle taler om.",
+          "– Hvordan er bogen, {som} du har lånt på biblioteket? || What's the book you've borrowed from the library like?",
+          "– Den er god. Det er den bog, {som} alle taler om. || It's good. It's the book that everybody is talking about.",
           "",
-          "– Jeg kender en mekaniker, {som|der} kan hjælpe dig med bilen.",
-          "– Tak! Er det ham, {hvis} værksted ligger ved stationen?",
+          "– Jeg kender en mekaniker, {som|der} kan hjælpe dig med bilen. || I know a mechanic who can help you with the car.",
+          "– Tak! Er det ham, {hvis} værksted ligger ved stationen? || Thanks! Is he the one whose garage is by the station?",
           "",
-          "– Huset, {hvis} tag er rødt, er til salg.",
-          "– Er det det hus, {som} I så på i weekenden?"
+          "– Huset, {hvis} tag er rødt, er til salg. || The house whose roof is red is for sale.",
+          "– Er det det hus, {som} I så på i weekenden? || Is that the house you looked at at the weekend?"
         ]
       },
       {
@@ -236,17 +237,17 @@
         instruction: "Choose <em>nogen</em>, <em>noget</em> or <em>nogle</em> in the drop-down list.",
         options: ["nogen", "noget", "nogle"],
         lines: [
-          "– Hallo! Er der {nogen} hjemme?",
-          "– Ja, kom bare ind. Vil du have {noget} at drikke?",
+          "– Hallo! Er der {nogen} hjemme? || Hello! Is anybody home?",
+          "– Ja, kom bare ind. Vil du have {noget} at drikke? || Yes, just come in. Would you like something to drink?",
           "",
-          "– Der er ikke {noget} mælk i køleskabet.",
-          "– Nej, men jeg har købt {nogle} æbler og {noget} brød.",
+          "– Der er ikke {noget} mælk i køleskabet. || There isn't any milk in the fridge.",
+          "– Nej, men jeg har købt {nogle} æbler og {noget} brød. || No, but I've bought some apples and some bread.",
           "",
-          "– Har du {nogen} idé om, hvad klokken er?",
-          "– Nej, desværre. Jeg har ikke {noget} ur på.",
+          "– Har du {nogen} idé om, hvad klokken er? || Do you have any idea what time it is?",
+          "– Nej, desværre. Jeg har ikke {noget} ur på. || No, sorry. I'm not wearing a watch.",
           "",
-          "– {nogle} af mine venner skal til koncert i aften.",
-          "– Har de {noget} imod, at jeg tager med?"
+          "– {nogle} af mine venner skal til koncert i aften. || Some of my friends are going to a concert tonight.",
+          "– Har de {noget} imod, at jeg tager med? || Would they mind if I came along?"
         ]
       }
     ]

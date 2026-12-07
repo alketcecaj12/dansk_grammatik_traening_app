@@ -312,3 +312,5 @@ main { width: var(--page); margin: 0 auto; padding: 40px 0 96px; }
 .dlg-review .dlg-line { line-height: 1.8; padding: 2px 0; }
 .dlg-review .dlg-space { height: 6px; }
 @media (max-width: 680px) { .dlg-explain { text-align: left; } }
+.dlg-en { display: block; margin: -4px 0 4px 1.1em; color: var(--muted); font-size: var(--step--1); font-style: italic; line-height: 1.4; }
+.dlg-review .dlg-en { margin: 0 0 2px 1.1em; }
