@@ -57,6 +57,7 @@
     hearWord: "Hear the word (P)",
     hearSentence: "Hear the sentence",
 
+    inEnglish: "In English",
     gapLabel: "Gap {n}",
     gapsLeft: "{n} left to choose",
     gapsScore: "{n} of {total} right",
