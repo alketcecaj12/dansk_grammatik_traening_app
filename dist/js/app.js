@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var UI = window.UI, DATA = window.QUIZ_DATA, PHRASES = window.WRITING_PHRASES, VOCAB = window.VOCAB_DATA, DROPDOWNS = window.DROPDOWN_EXERCISES;
+  var UI = window.UI, DATA = window.QUIZ_DATA, PHRASES = window.WRITING_PHRASES, VOCAB = window.VOCAB_DATA, DROPDOWNS = window.DROPDOWN_EXERCISES, TRANSLATIONS = window.PRONOUN_TRANSLATIONS || {};
   var app = document.getElementById("app");
   var live = document.getElementById("liveRegion");
   var ROUND = 10;
@@ -132,6 +132,11 @@
       if (core && core.toLowerCase().indexOf(stem) === 0) return esc(tok).replace(esc(core), "<mark>" + esc(core) + "</mark>");
       return esc(tok);
     }).join("");
+  }
+  /* English translation of a quiz sentence (Pronouns), shown once it is answered. */
+  function translationBlock(item) {
+    var en = item.q && TRANSLATIONS[item.q];
+    return en ? '<span class="q-translation" lang="en"><span>' + esc(UI.inEnglish) + "</span>" + esc(en) + "</span>" : "";
   }
   function exampleBlock(item) {
     return '<span class="vocab-example"><span class="vocab-example-label">' + esc(UI.vocabExample) + '</span><span class="vocab-example-text" lang="da">' + exampleHTML(item.word, item.example) + speakButton(item.example, UI.hearSentence, "speak-btn-sm") + "</span>" +
@@ -328,7 +333,7 @@
       slot.classList.add("is-filled", "is-correct");
       slot.innerHTML = correct ? esc(item.a) : "<del>" + esc(picked) + "</del><ins>" + esc(item.a) + "</ins>";
     }
-    finishQuestion(correct, picked, item.vocab ? exampleBlock(item) : "");
+    finishQuestion(correct, picked, item.vocab ? exampleBlock(item) : translationBlock(item));
   }
 
   function answerType() {
@@ -521,7 +526,7 @@
       else if (it.q && it.q.indexOf("___") !== -1) shown = sentenceHTML(it.q, "<del>" + esc(r.picked) + "</del><ins>" + esc(it.a) + "</ins>");
       else if (it.vocab) return '<li class="review-item"><p class="sentence"><span lang="da">' + esc(it.word) + "</span>" + speakButton(it.word, UI.hearWord, "speak-btn-sm") + " = " + esc(it.a) + '</p><p lang="da">' + exampleHTML(it.word, it.example) + "</p>" + (it.translation ? '<p class="review-translation">' + esc(it.translation) + "</p>" : "") + "</li>";
       else shown = esc(it.answerText || it.a);
-      return '<li class="review-item"><p class="sentence">' + shown + "</p><p>" + (it.type === "order" ? esc(UI.youWrote) + ": " + esc(r.picked) + " · " : "") + esc(it.e || "") + "</p></li>";
+      return '<li class="review-item"><p class="sentence">' + shown + "</p>" + (it.q && TRANSLATIONS[it.q] ? '<p class="review-translation">' + esc(TRANSLATIONS[it.q]) + "</p>" : "") + "<p>" + (it.type === "order" ? esc(UI.youWrote) + ": " + esc(r.picked) + " · " : "") + esc(it.e || "") + "</p></li>";
     }).join("");
 
     var headline = round.cat === "writing" || round.cat === "dialogues" ? fmt(UI.resultsAverage, { score: avg }) : fmt(UI.resultsScore, { score: correctCount, total: total });
