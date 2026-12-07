@@ -21,6 +21,7 @@
       adverbs: { name: "Adverbs", blurb: "ikke, også, altid … and ud/ude, hjem/hjemme" },
       adjectives: { name: "Adjectives", blurb: "Endings, comparison and irregular forms" },
       pronouns: { name: "Pronouns", blurb: "Personal, possessive and reflexive pronouns" },
+      dialogues: { name: "Pronouns in dialogues", blurb: "Read the rule, then pick du, I or man, sin or ens … in short dialogues" },
       prepositions: { name: "Prepositions", blurb: "i, på, til, fra, med, om, af …" },
       conjunctions: { name: "Conjunctions", blurb: "og, men, fordi, da, når, hvis, om …" },
       wordorder: { name: "Inversion & word order", blurb: "Where the verb and the adverb go" },
@@ -55,6 +56,11 @@
     vocabExample: "In a sentence",
     hearWord: "Hear the word (P)",
     hearSentence: "Hear the sentence",
+
+    gapLabel: "Gap {n}",
+    gapsLeft: "{n} left to choose",
+    gapsScore: "{n} of {total} right",
+    gapsReview: "The red words show the right answer. Read the dialogue again before you go on.",
 
     writingPrompt: "Write this in Danish:",
     writingPlaceholder: "Skriv her …",

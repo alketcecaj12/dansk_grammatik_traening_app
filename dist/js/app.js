@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var UI = window.UI, DATA = window.QUIZ_DATA, PHRASES = window.WRITING_PHRASES, VOCAB = window.VOCAB_DATA;
+  var UI = window.UI, DATA = window.QUIZ_DATA, PHRASES = window.WRITING_PHRASES, VOCAB = window.VOCAB_DATA, DROPDOWNS = window.DROPDOWN_EXERCISES;
   var app = document.getElementById("app");
   var live = document.getElementById("liveRegion");
   var ROUND = 10;
@@ -14,7 +14,7 @@
   var GRAMMAR = ["verbs", "adverbs", "adjectives", "pronouns", "prepositions", "conjunctions", "wordorder"];
   var NAMES = ["Ole", "Marie", "Kristian", "Louise", "Louisa", "Mette", "Peter", "Eva", "Hanne", "Pia", "Netto", "Danmark", "København", "Aarhus", "USA"];
   var ICONS = {
-    verbs: "V", adverbs: "Av", adjectives: "Aj", pronouns: "Pr", prepositions: "På", conjunctions: "Og", wordorder: "VS",
+    dialogues: "Du", verbs: "V", adverbs: "Av", adjectives: "Aj", pronouns: "Pr", prepositions: "På", conjunctions: "Og", wordorder: "VS",
     vocab: '<svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>',
     clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     time: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
@@ -65,7 +65,7 @@
   }
 
   function categoriesFor(level) {
-    return GRAMMAR.concat(["vocab", level === "advanced" ? "time" : "clock", "writing"]);
+    return GRAMMAR.slice(0, 4).concat(["dialogues"], GRAMMAR.slice(4), ["vocab", level === "advanced" ? "time" : "clock", "writing"]);
   }
 
   /* ---------- Building a round ---------- */
@@ -80,6 +80,7 @@
       if (level === "intermediate") generated = shuffle(generated.concat(shuffle(DATA.time.intermediate).slice(0, 3)));
       return generated;
     }
+    if (cat === "dialogues") return DROPDOWNS[level].map(function (ex) { return { type: "gaps", ex: ex }; });
     if (cat === "time") return shuffle(DATA.time.advanced).slice(0, ROUND);
     if (cat === "vocab") return pickFresh(level + "/vocab", vocabBank(level)).map(vocabQuestion);
     return pickFresh(level + "/" + cat, DATA.levels[level][cat]);
@@ -190,7 +191,7 @@
     var C = UI.categories[round.cat], L = UI.levels[round.level];
     var segs = round.items.map(function (_, i) {
       var r = round.results[i];
-      var cls = r ? (r.score === 100 ? "is-correct" : r.score >= 50 && round.cat === "writing" ? "is-close" : "is-wrong") : i === round.index ? "is-current" : "";
+      var cls = r ? (r.score === 100 ? "is-correct" : r.score >= 50 && (round.cat === "writing" || round.cat === "dialogues") ? "is-close" : "is-wrong") : i === round.index ? "is-current" : "";
       return '<span class="' + cls + '"></span>';
     }).join("");
     return '<div class="game-head"><button class="back" data-go="#/level/' + round.level + '" aria-label="' + esc(UI.backToTopics) + '">' + ARROW_LEFT + "</button>" +
@@ -208,6 +209,7 @@
   function renderQuestion() {
     var item = round.items[round.index];
     if (item.type === "writing") return renderWriting(item.item);
+    if (item.type === "gaps") return renderGaps(item);
     var body = "";
     if (item.type === "choice") {
       var options = shuffle([item.a].concat(item.o));
@@ -409,6 +411,90 @@
     announce(UI.yourScore + " " + res.score + "%. " + UI.rightPhrase + ": " + res.answer);
   }
 
+  /* ---------- Dialogues with drop-down gaps ---------- */
+  /* Gap syntax: {answer} uses the exercise's options; {a/b/c:b} lists its own;
+     several right answers are split by "|". */
+  function parseLine(line, ex) {
+    var parts = [], re = /\{([^}]+)\}/g, last = 0, m;
+    while ((m = re.exec(line))) {
+      parts.push(line.slice(last, m.index));
+      var body = m[1], opts, ans;
+      if (body.indexOf(":") !== -1) { opts = body.split(":")[0].split("/"); ans = body.split(":")[1].split("|"); }
+      else { ans = body.split("|"); opts = ex.options; }
+      var before = line.slice(0, m.index).replace(/^[–-]\s*/, "").trim();
+      parts.push({ opts: opts, ans: ans, cap: before === "" || /[.!?]$/.test(before) });
+      last = re.lastIndex;
+    }
+    parts.push(line.slice(last));
+    return parts;
+  }
+  function gapWord(word, cap) { return cap ? capFirst(word) : word; }
+  function gapsOf(item) {
+    if (!item._lines) item._lines = item.ex.lines.map(function (l) { return parseLine(l, item.ex); });
+    var gaps = [];
+    item._lines.forEach(function (parts) { parts.forEach(function (p) { if (typeof p !== "string") gaps.push(p); }); });
+    return gaps;
+  }
+  function gapsHTML(item, picks) {
+    var n = 0;
+    return item._lines.map(function (parts) {
+      if (parts.length === 1 && !parts[0].trim()) return '<div class="dlg-space"></div>';
+      return '<p class="dlg-line" lang="da">' + parts.map(function (p) {
+        if (typeof p === "string") return esc(p);
+        var i = n++;
+        if (picks) {
+          var ok = p.ans.indexOf(picks[i]) !== -1;
+          return ok ? '<span class="dlg-mark is-correct">' + esc(gapWord(picks[i], p.cap)) + "</span>"
+            : '<span class="dlg-mark is-wrong"><del>' + esc(gapWord(picks[i] || "…", p.cap)) + "</del><ins>" + esc(gapWord(p.ans[0], p.cap)) + "</ins></span>";
+        }
+        return '<select class="dlg-select" data-gap="' + i + '" aria-label="' + esc(fmt(UI.gapLabel, { n: i + 1 })) + '"><option value=""></option>' +
+          p.opts.map(function (o) { return '<option value="' + esc(o) + '">' + esc(gapWord(o, p.cap)) + "</option>"; }).join("") + "</select>";
+      }).join("") + "</p>";
+    }).join("");
+  }
+  function renderGaps(item) {
+    var ex = item.ex;
+    gapsOf(item);
+    app.innerHTML = '<div class="game">' + gameHead() + '<div class="card dlg-card" id="card">' +
+      '<h2 class="dlg-title">' + ex.title + "</h2>" +
+      '<div class="dlg-explain">' + ex.intro.map(function (p) { return "<p>" + p + "</p>"; }).join("") +
+      '<p class="dlg-instruction">' + ex.instruction + "</p></div>" +
+      '<div class="dlg-lines" id="dlgLines">' + gapsHTML(item) + "</div>" +
+      '<div class="dlg-actions"><span id="dlgLeft"></span><button class="btn btn-primary" data-action="check-gaps">' + esc(UI.check) + "</button></div>" +
+      '<div id="feedbackSlot"></div></div></div>';
+    updateGapsLeft();
+  }
+  function updateGapsLeft() {
+    var sel = app.querySelectorAll(".dlg-select"), left = 0;
+    sel.forEach(function (s) { s.classList.toggle("is-set", !!s.value); if (!s.value) left++; });
+    var el = document.getElementById("dlgLeft");
+    if (el) el.textContent = left ? fmt(UI.gapsLeft, { n: left }) : "";
+  }
+  function answerGaps() {
+    var item = round.items[round.index];
+    if (round.results[round.index]) return;
+    var gaps = gapsOf(item);
+    var picks = gaps.map(function (_, i) { return app.querySelector('[data-gap="' + i + '"]').value; });
+    var right = gaps.filter(function (g, i) { return g.ans.indexOf(picks[i]) !== -1; }).length;
+    var score = Math.round(right / gaps.length * 100);
+    round.results[round.index] = { item: item, score: score, picks: picks, right: right, total: gaps.length };
+    progress.points += right * 2;
+    saveProgress();
+    document.getElementById("dlgLines").innerHTML = gapsHTML(item, picks);
+    app.querySelector(".dlg-actions").remove();
+    var last = round.index === round.items.length - 1;
+    var level = score === 100 ? "is-good" : score >= 50 ? "is-close" : "";
+    var msg = fmt(UI.gapsScore, { n: right, total: gaps.length });
+    document.getElementById("feedbackSlot").innerHTML =
+      '<div class="feedback ' + level + '"><div><p class="feedback-title">' + esc(score === 100 ? UI.correct : msg) + "</p>" +
+      '<p class="feedback-body">' + esc(score === 100 ? msg : UI.gapsReview) + "</p></div>" +
+      '<button class="btn btn-primary" data-action="next" id="nextBtn">' + esc(last ? UI.seeResults : UI.next) + "</button></div>";
+    var segs = app.querySelectorAll(".segments span");
+    if (segs[round.index]) segs[round.index].className = score === 100 ? "is-correct" : score >= 50 ? "is-close" : "is-wrong";
+    document.getElementById("nextBtn").focus();
+    announce(msg);
+  }
+
   /* ---------- Results ---------- */
   function renderResults() {
     var total = round.results.length;
@@ -420,6 +506,9 @@
 
     var mistakes = round.results.filter(function (r) { return r.score < 100; });
     var list = mistakes.map(function (r) {
+      if (r.item.type === "gaps") {
+        return '<li class="review-item"><p class="sentence">' + r.item.ex.title + '</p><div class="dlg-lines dlg-review">' + gapsHTML(r.item, r.picks) + "</div><p>" + esc(fmt(UI.gapsScore, { n: r.right, total: r.total })) + "</p></li>";
+      }
       if (round.cat === "writing") {
         return '<li class="review-item"><p class="sentence">' + esc(r.res.answer) + "</p><p>" + esc(r.item.item.en) + " · " + esc(UI.youWrote) + ": " + esc(r.picked) + " · " + r.score + "%</p></li>";
       }
@@ -431,7 +520,7 @@
       return '<li class="review-item"><p class="sentence">' + shown + "</p><p>" + (it.type === "order" ? esc(UI.youWrote) + ": " + esc(r.picked) + " · " : "") + esc(it.e || "") + "</p></li>";
     }).join("");
 
-    var headline = round.cat === "writing" ? fmt(UI.resultsAverage, { score: avg }) : fmt(UI.resultsScore, { score: correctCount, total: total });
+    var headline = round.cat === "writing" || round.cat === "dialogues" ? fmt(UI.resultsAverage, { score: avg }) : fmt(UI.resultsScore, { score: correctCount, total: total });
     app.innerHTML = '<div class="game">' +
       '<div class="card"><div class="result-top"><p class="result-score">' + avg + "<small>%</small></p>" +
       "<div><h1>" + esc(UI.resultsTitle) + "</h1><p>" + esc(headline) + " · " + esc(UI.categories[round.cat].name) + " · " + esc(UI.levels[round.level].name) + "</p></div></div>" +
@@ -474,12 +563,17 @@
       case "clear-tiles": item._placed = item._lead ? [item._lead] : []; drawTiles(); break;
       case "check-order": answerOrder(); break;
       case "check-writing": answerWriting(); break;
+      case "check-gaps": answerGaps(); break;
       case "next": next(); break;
       case "again": startRound(round.level, round.cat); break;
       case "reset":
         if (confirm(UI.resetConfirm)) { progress = { best: {}, points: 0, bestStreak: 0 }; saveProgress(); route(); }
         break;
     }
+  });
+
+  app.addEventListener("change", function (e) {
+    if (e.target.classList.contains("dlg-select")) updateGapsLeft();
   });
 
   app.addEventListener("submit", function (e) {

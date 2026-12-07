@@ -286,3 +286,29 @@ main { width: var(--page); margin: 0 auto; padding: 40px 0 96px; }
 .vocab-example-text { display: block; margin-top: 2px; color: var(--ink); font-size: var(--step-1); font-weight: 600; }
 .vocab-example-en, .review-translation { display: block; margin-top: 4px; color: var(--muted); font-size: var(--step-0); font-style: italic; }
 .vocab-example-text mark, .review-item mark { padding: 0 2px; border-radius: 3px; background: var(--cobalt-tint); color: var(--cobalt); }
+
+/* ---------- Pronouns in dialogues (drop-down gaps) ---------- */
+.dlg-title { margin-bottom: 18px; color: var(--cobalt-deep); font-size: var(--step-3); text-align: center; }
+.dlg-title em, .review-item .sentence em { color: var(--cobalt); }
+:root[data-theme="dark"] .dlg-title { color: var(--ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dlg-title { color: var(--ink); } }
+.dlg-explain { display: grid; gap: 12px; padding: 20px clamp(16px, 3vw, 28px); border: 1px solid color-mix(in srgb, var(--cobalt) 25%, transparent); border-radius: var(--r-md); background: var(--cobalt-tint); text-align: center; line-height: 1.6; }
+.dlg-explain strong { color: var(--cobalt); }
+.dlg-explain [lang="da"] { font-style: italic; }
+.dlg-instruction { margin-top: 4px; font-weight: 700; }
+.dlg-lines { margin-top: 24px; font-size: var(--step-1); }
+.dlg-line { padding: 5px 0; line-height: 2.1; }
+.dlg-space { height: 14px; }
+.dlg-select { min-width: 5.2em; height: 38px; margin: 0 .1em; padding: 0 30px 0 10px; border: 1.5px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232347b5' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center / 14px; color: var(--ink); font: inherit; font-weight: 600; -webkit-appearance: none; appearance: none; cursor: pointer; vertical-align: middle; }
+.dlg-select:hover { border-color: var(--cobalt); }
+.dlg-select.is-set { border-color: var(--cobalt); }
+.dlg-mark { display: inline-block; margin: 0 .05em; padding: 0 .45em; border-radius: var(--r-sm); font-weight: 700; line-height: 1.6; }
+.dlg-mark.is-correct { background: var(--correct-tint); color: var(--correct); }
+.dlg-mark.is-wrong { background: var(--wrong-tint); color: var(--wrong); }
+.dlg-mark del { margin-right: .35em; font-weight: 500; opacity: .8; }
+.dlg-mark ins { text-decoration: none; }
+.dlg-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; color: var(--muted); font-size: var(--step--1); }
+.dlg-review { margin-top: 10px; font-size: var(--step-0); }
+.dlg-review .dlg-line { line-height: 1.8; padding: 2px 0; }
+.dlg-review .dlg-space { height: 6px; }
+@media (max-width: 680px) { .dlg-explain { text-align: left; } }
